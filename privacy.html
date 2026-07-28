@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy – CamLingua</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: 'Inter', sans-serif; background: #f9fafb; color: #1f2937; }
+    a { text-decoration: none; color: inherit; }
+    ul, ol { list-style: none; }
+    button { cursor: pointer; font-family: inherit; border: none; background: none; }
+    svg { display: block; flex-shrink: 0; }
+
+    /* ── Top Navbar ── */
+    .topnav {
+      background: #fff;
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky; top: 0; z-index: 20;
+    }
+    .topnav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+    .nav-logo-icon {
+      width: 32px; height: 32px;
+      background: #166534; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo-text { font-size: 1.25rem; font-weight: 700; color: #14532d; }
+
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      padding: 8px 16px;
+      font-size: 0.875rem; font-weight: 500; color: #4b5563;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover { background: #f9fafb; color: #166534; }
+
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .btn-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: #166534; color: #fff;
+      font-size: 0.875rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      border: none; cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-avatar:hover { background: #15803d; }
+
+    .btn-mobile-menu {
+      display: none; padding: 8px; border-radius: 8px;
+      color: #6b7280; transition: background 0.15s;
+    }
+    .btn-mobile-menu:hover { background: #f3f4f6; }
+
+    /* Mobile nav dropdown */
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid #f3f4f6;
+      background: #fff;
+      padding: 12px 16px;
+    }
+    .mobile-nav.open { display: block; }
+    .mobile-nav a {
+      display: block; padding: 8px 12px;
+      border-radius: 8px; font-size: 0.875rem; color: #374151;
+      transition: background 0.12s;
+    }
+    .mobile-nav a:hover { background: #f9fafb; }
+
+    /* ── Page wrapper ── */
+    .page-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+    .three-col {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    /* ── Left sidebar ── */
+    .policy-sidebar {
+      width: 224px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 80px;
+    }
+
+    .sidebar-nav-card {
+      background: #fff;
+      border: 1px solid #f3f4f6;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .sidebar-nav-header {
+      background: #166534;
+      padding: 12px 16px;
+    }
+    .sidebar-nav-header p {
+      font-size: 0.7rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: #bbf7d0;
+    }
+    .sidebar-nav-body { padding: 8px 0; }
+
+    .policy-nav-link {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 16px;
+      font-size: 0.875rem; font-weight: 500; color: #4b5563;
+      transition: background 0.15s, color 0.15s;
+    }
+    .policy-nav-link:hover { background: #f0fdf4; color: #14532d; }
+    .policy-nav-link.active { background: #14532d; color: #fff; }
+
+    /* Privacy matters card */
+    .privacy-promo {
+      margin-top: 16px;
+      background: #166534;
+      border-radius: 16px;
+      padding: 20px;
+      color: #fff;
+      text-align: center;
+    }
+    .privacy-promo-icon {
+      width: 64px; height: 64px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 12px;
+    }
+    .privacy-promo-title { font-size: 0.875rem; font-weight: 700; margin-bottom: 6px; }
+    .privacy-promo-text  { font-size: 0.75rem; color: #bbf7d0; line-height: 1.6; }
+
+    /* ── Main content ── */
+    .policy-main { flex: 1; min-width: 0; }
+    .policy-card {
+      background: #fff;
+      border: 1px solid #f3f4f6;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+
+    .policy-page-header { margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid #f3f4f6; }
+    .policy-page-title  { font-size: 1.875rem; font-weight: 800; color: #111827; margin-bottom: 4px; }
+    .policy-date        { font-size: 0.875rem; color: #9ca3af; }
+    .policy-intro       { margin-top: 12px; font-size: 0.875rem; color: #4b5563; line-height: 1.7; }
+
+    /* Policy sections */
+    .policy-section { margin-bottom: 28px; }
+    .section-row { display: flex; align-items: flex-start; gap: 16px; }
+    .section-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .section-icon.green  { background: #f0fdf4; color: #15803d; }
+    .section-icon.blue   { background: #eff6ff; color: #2563eb; }
+    .section-icon.purple { background: #faf5ff; color: #9333ea; }
+    .section-icon.yellow { background: #fefce8; color: #ca8a04; }
+
+    .section-heading { font-size: 1rem; font-weight: 700; color: #111827; margin-bottom: 8px; }
+    .section-text    { font-size: 0.875rem; color: #4b5563; line-height: 1.7; }
+
+    .policy-footer-note {
+      margin-top: 24px; padding-top: 20px;
+      border-top: 1px solid #f3f4f6;
+      font-size: 0.875rem; color: #6b7280;
+    }
+    .policy-footer-note a { color: #15803d; font-weight: 500; }
+    .policy-footer-note a:hover { text-decoration: underline; }
+
+    /* ── Right aside: At a Glance ── */
+    .glance-aside { width: 256px; flex-shrink: 0; }
+    .glance-card {
+      background: #fff;
+      border: 1px solid #f3f4f6;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 80px;
+    }
+    .glance-header {
+      background: #166534;
+      padding: 16px 20px;
+    }
+    .glance-title { font-size: 0.875rem; font-weight: 700; color: #fff; }
+    .glance-subtitle { font-size: 0.75rem; color: #86efac; margin-top: 2px; }
+
+    .glance-list { padding: 0 4px; }
+    .glance-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 16px;
+      border-bottom: 1px solid #f9fafb;
+    }
+    .glance-item:last-child { border-bottom: none; }
+    .glance-item-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: #f0fdf4; color: #15803d;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .glance-item-text { font-size: 0.75rem; color: #4b5563; line-height: 1.6; }
+    .glance-item-text strong { color: #1f2937; }
+
+    .glance-promo {
+      margin: 4px 16px 16px;
+      background: #f0fdf4;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+    .glance-promo-icon {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: #dcfce7;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 12px;
+      color: #15803d;
+    }
+    .glance-promo-title { font-size: 0.75rem; font-weight: 700; color: #14532d; margin-bottom: 6px; }
+    .glance-promo-text  { font-size: 0.75rem; color: #15803d; line-height: 1.6; }
+
+    /* ── Footer ── */
+    .site-footer {
+      background: #14532d;
+      margin-top: 48px;
+      color: #bbf7d0;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+    .footer-top {
+      display: flex;
+      align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 24px;
+    }
+    .footer-brand { display: flex; align-items: center; gap: 10px; }
+    .footer-logo-icon {
+      width: 32px; height: 32px; background: #fff;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .footer-brand-name { font-size: 1rem; font-weight: 700; color: #fff; }
+    .footer-brand-tagline { font-size: 0.75rem; color: #4ade80; display: block; margin-top: 2px; }
+
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px 24px; }
+    .footer-links a { font-size: 0.875rem; color: #bbf7d0; transition: color 0.15s; }
+    .footer-links a:hover { color: #fff; }
+    .footer-links a.active { color: #fff; font-weight: 500; }
+
+    .footer-divider { border: none; border-top: 1px solid #166534; margin: 24px 0; }
+    .footer-copy { font-size: 0.75rem; color: #4ade80; text-align: center; }
+
+    /* ── Responsive ── */
+    @media (max-width: 1023px) {
+      .three-col { flex-direction: column; }
+      .policy-sidebar { width: 100%; position: static; }
+      .glance-aside   { width: 100%; }
+      .glance-card, .policy-sidebar { position: static; }
+      .sidebar-nav-body { display: flex; flex-wrap: wrap; }
+      .policy-nav-link { flex: 1 1 auto; min-width: 120px; }
+      .nav-links { display: none; }
+      .btn-mobile-menu { display: block; }
+    }
+    @media (max-width: 599px) {
+      .policy-card { padding: 24px 20px; }
+      .page-wrap { padding: 20px 16px; }
+      .topnav-inner { padding: 0 16px; }
+      .policy-page-title { font-size: 1.5rem; }
+      .footer-top { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP NAVBAR -->
+<nav class="topnav">
+  <div class="topnav-inner">
+
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg width="20" height="20" fill="#fff" viewBox="0 0 24 24">
+          <path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/>
+        </svg>
+      </div>
+      <span class="nav-logo-text">CamLingua</span>
+    </a>
+
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="languages.html">Languages</a>
+      <a href="translator.html">Translator</a>
+      <a href="history.html">History</a>
+      <a href="pricing.html">Pricing</a>
+    </div>
+
+    <div class="nav-right">
+      <button class="btn-avatar" aria-label="User menu">J</button>
+      <button class="btn-mobile-menu" id="mobile-nav-btn" aria-label="Open navigation">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="index.html">Home</a>
+    <a href="languages.html">Languages</a>
+    <a href="translator.html">Translator</a>
+    <a href="history.html">History</a>
+    <a href="pricing.html">Pricing</a>
+  </div>
+</nav>
+
+<!-- PAGE WRAPPER -->
+<div class="page-wrap">
+  <div class="three-col">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="policy-sidebar" aria-label="Policy navigation">
+
+      <div class="sidebar-nav-card">
+        <div class="sidebar-nav-header">
+          <p>Legal Documents</p>
+        </div>
+        <nav class="sidebar-nav-body">
+          <a href="privacy.html" class="policy-nav-link active" aria-current="page">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            Privacy Policy
+          </a>
+          <a href="terms.html" class="policy-nav-link">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Terms of Service
+          </a>
+          <a href="data-protection.html" class="policy-nav-link">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            Data Protection
+          </a>
+        </nav>
+      </div>
+
+      <div class="privacy-promo">
+        <div class="privacy-promo-icon">
+          <svg width="36" height="36" fill="none" stroke="#fff" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <p class="privacy-promo-title">Your privacy matters</p>
+        <p class="privacy-promo-text">We are committed to protecting your data and your rights.</p>
+      </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="policy-main" aria-label="Privacy Policy content">
+      <div class="policy-card">
+
+        <div class="policy-page-header">
+          <h1 class="policy-page-title">Privacy Policy</h1>
+          <p class="policy-date"><time datetime="2025-07-24">Last updated: July 24, 2025</time></p>
+          <p class="policy-intro">
+            CamLingua ("we", "us", "our") is committed to protecting your privacy. This Privacy Policy explains
+            how we collect, use, share, and protect your information when you use our language translation services.
+          </p>
+        </div>
+
+        <!-- Section 1 -->
+        <section class="policy-section" id="section-collect" aria-labelledby="heading-collect">
+          <div class="section-row">
+            <div class="section-icon green">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <h2 class="section-heading" id="heading-collect">1. Information We Collect</h2>
+              <p class="section-text">
+                We collect information you provide directly, such as your name, email address, and account details.
+                We also collect translation data, usage statistics, and device information automatically when you use our platform.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2 -->
+        <section class="policy-section" id="section-use" aria-labelledby="heading-use">
+          <div class="section-row">
+            <div class="section-icon blue">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+            </div>
+            <div>
+              <h2 class="section-heading" id="heading-use">2. How We Use Your Information</h2>
+              <p class="section-text">
+                We use your information to provide and improve our services, personalise your experience,
+                communicate with you, and ensure the security of our platform.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3 -->
+        <section class="policy-section" id="section-sharing" aria-labelledby="heading-sharing">
+          <div class="section-row">
+            <div class="section-icon purple">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+            </div>
+            <div>
+              <h2 class="section-heading" id="heading-sharing">3. Data Sharing</h2>
+              <p class="section-text">
+                We do not sell your personal information. We may share data with trusted service providers
+                who help us operate our services, under strict confidentiality obligations.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4 -->
+        <section class="policy-section" id="section-security" aria-labelledby="heading-security">
+          <div class="section-row">
+            <div class="section-icon yellow">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </div>
+            <div>
+              <h2 class="section-heading" id="heading-security">4. Data Security</h2>
+              <p class="section-text">
+                We use industry-standard security measures to protect your data. However, no method
+                of transmission over the internet is 100% secure. We continuously review our systems to protect your information.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 5 -->
+        <section class="policy-section" id="section-rights" aria-labelledby="heading-rights">
+          <div class="section-row">
+            <div class="section-icon green">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            </div>
+            <div>
+              <h2 class="section-heading" id="heading-rights">5. Your Rights</h2>
+              <p class="section-text">
+                You have the right to access, update, or delete your personal information at any time.
+                You can also opt out of certain communications via your account settings.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <div class="policy-footer-note">
+          For any privacy-related questions, contact us at
+          <a href="mailto:privacy@camlingua.com">privacy@camlingua.com</a>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- RIGHT: AT A GLANCE -->
+    <aside class="glance-aside" aria-label="Privacy summary">
+      <div class="glance-card">
+
+        <div class="glance-header">
+          <p class="glance-title">At a glance</p>
+          <p class="glance-subtitle">Key privacy commitments</p>
+        </div>
+
+        <ul class="glance-list">
+          <li class="glance-item">
+            <div class="glance-item-icon">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <p class="glance-item-text">We collect <strong>only what we need</strong></p>
+          </li>
+          <li class="glance-item">
+            <div class="glance-item-icon">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <p class="glance-item-text">We use data to <strong>improve your experience</strong></p>
+          </li>
+          <li class="glance-item">
+            <div class="glance-item-icon">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <p class="glance-item-text">We protect your data with <strong>best practices</strong></p>
+          </li>
+          <li class="glance-item">
+            <div class="glance-item-icon">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <p class="glance-item-text">You are in <strong>control of your information</strong></p>
+          </li>
+        </ul>
+
+        <div class="glance-promo">
+          <div class="glance-promo-icon">
+            <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <p class="glance-promo-title">Fair Use, Better Experience</p>
+          <p class="glance-promo-text">By using CamLingua, you agree to our terms and help keep our community safe and respectful.</p>
+        </div>
+
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo-icon">
+          <svg width="20" height="20" fill="#166534" viewBox="0 0 24 24">
+            <path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0014.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="footer-brand-name">CamLingua</span>
+          <span class="footer-brand-tagline">Bridging Languages, Connecting Cameroon</span>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="privacy.html" class="active">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="data-protection.html">Data Protection</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+
+    <hr class="footer-divider" />
+    <p class="footer-copy">&copy; 2025 CamLingua – Group 7. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+'use strict';
+/* Mobile nav toggle */
+document.getElementById('mobile-nav-btn').addEventListener('click', function () {
+  document.getElementById('mobile-nav').classList.toggle('open');
+});
+
+/* Auto-highlight active sidebar link by current filename */
+(function () {
+  const current = window.location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.policy-nav-link').forEach(function (link) {
+    if (link.getAttribute('href') === current) {
+      link.classList.add('active');
+    } else {
+      link.classList.remove('active');
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
